@@ -1,0 +1,71 @@
+.bag-summary {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 360px;
+  font-family: Arial, sans-serif;
+}
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 16px;
+  color: #333;
+}
+.item-count {
+  font-size: 12px;
+  color: #777;
+}
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #444;
+}
+.price-row.discount span:last-child {
+  color: #00a650;
+  font-weight: 600;
+}
+.divider {
+  border-top: 1px dashed #ddd;
+  margin: 16px 0;
+}
+.price-row.total {
+  font-size: 16px;
+  font-weight: bold;
+  color: #000;
+}
+.savings {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #00a650;
+  font-weight: 600;
+}
+.checkout-button {
+  width: 100%;
+  background: #ff3f6c;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s ease;
+}
+.checkout-button:hover {
+  background: #e7335c;
+}
+.trust {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #777;
+  margin-top: 12px;
+}

@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  Myntra-withadminwithbot:
+    image: frontend-ecom:kunj
+    container_name: frontend-ecom
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+    networks:
+      - monitoring
+
+  backend:
+    build:
+      context: ./MyntraBackend-adminpanne
+      dockerfile: Dockerfile
+    container_name: backend-ecom
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    env_file:
+      - ./MyntraBackend-adminpanne/.env
+    networks:
+      - monitoring
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    # Like a image ma image ne nathi kabar ke kyathi script lavavni che monitoring mate so we have stored that int the volume
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    # kahevu to padshe ne ke kya che volume ma and command che run karva mate badhu
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    restart: unless-stopped
+    networks:
+      - monitoring
+
+  grafana:
+      image: grafana/grafana:latest
+      container_name: grafana
+      ports:
+        - "3000:3000"
+      volumes:
+        - grafana-data:/var/lib/grafana
+      environment:
+        - GF_SECURITY_ADMIN_PASSWORD=Kunj28775#shah
+        - GF_SECURITY_ADMIN_USER=Kunj
+      restart: unless-stopped
+      networks:
+        - monitoring
+      depends_on:
+        - prometheus
+
+networks:
+  monitoring:
+    driver: bridge
+
+volumes:
+  prometheus-data:
+  grafana-data:

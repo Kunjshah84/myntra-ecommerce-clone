@@ -1,0 +1,40 @@
+.bag-page {
+  width: 75%;
+  margin-left: 12.5%;
+  padding: 24px 0;
+}
+.bag-container {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: flex-start;
+}
+.bag-items-section {
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.bag-items-section::-webkit-scrollbar {
+  width: 6px;
+}
+.bag-items-section::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 6px;
+}
+.bag-summary-section {
+  position: sticky;
+  top: 100px; 
+  height: fit-content;
+}
+@media (max-width: 1024px) {
+  .bag-container {
+    grid-template-columns: 1fr;
+  }
+  .bag-items-section {
+    max-height: unset;
+    overflow: visible;
+  }
+  .bag-summary-section {
+    position: static;
+  }
+}

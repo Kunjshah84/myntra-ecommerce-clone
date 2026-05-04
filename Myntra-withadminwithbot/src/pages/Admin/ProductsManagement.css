@@ -1,0 +1,274 @@
+/* src/pages/Admin/AdminPanel.css */
+
+/* ============================================
+   ADMIN PANEL CONTAINER
+   ============================================ */
+
+.admin_panel {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 40px;
+  background: #f4f4f5;
+  min-height: calc(100vh - 70px);
+  position: relative;
+}
+
+/* ============================================
+   LOADING STATES
+   ============================================ */
+
+.admin_loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  gap: 20px;
+}
+
+.admin_spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #ff3f6c;
+  border-radius: 50%;
+  animation: adminSpin 1s linear infinite;
+}
+
+@keyframes adminSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.admin_loading p {
+  font-size: 16px;
+  color: #666;
+  font-weight: 500;
+}
+
+.admin_loading_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #e9e9eb;
+  gap: 20px;
+}
+
+.admin_loading_container p {
+  color: #666;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ============================================
+   ERROR STATE
+   ============================================ */
+
+.admin_error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #ffcdd2;
+  gap: 20px;
+}
+
+.admin_error p {
+  color: #d32f2f;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ============================================
+   ACTION LOADING OVERLAY
+   ============================================ */
+
+.action_loading_overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 9999;
+}
+
+.action_loading_overlay p {
+  font-size: 1rem;
+  color: #282c3f;
+  font-weight: 600;
+}
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+
+.admin_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.admin_header_left h1 {
+  font-size: 28px;
+  color: #282c3f;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.admin_header_left p {
+  font-size: 14px;
+  color: #94969f;
+  margin: 0;
+  font-weight: 400;
+}
+
+.product_count {
+  color: #ff3f6c;
+  font-weight: 700;
+}
+
+/* ============================================
+   HEADER ACTIONS
+   ============================================ */
+
+.admin_header_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.add_product_btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: #ff3f6c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(255, 63, 108, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.add_product_btn:hover {
+  background: #e63462;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 63, 108, 0.35);
+}
+
+.add_product_btn:active {
+  transform: translateY(0);
+}
+
+.add_product_btn svg {
+  font-size: 20px;
+}
+
+/* ============================================
+   PRODUCTS GRID
+   ============================================ */
+
+.products_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* ============================================
+   NO PRODUCTS STATE
+   ============================================ */
+
+.no_products {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  background: #fff;
+  border-radius: 4px;
+  border: 2px dashed #d4d5d9;
+}
+
+.no_products p {
+  color: #94969f;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .admin_panel {
+    padding: 20px 15px;
+  }
+
+  .admin_header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .admin_header_left h1 {
+    font-size: 24px;
+  }
+
+  .admin_header_actions {
+    flex-direction: column;
+  }
+
+  .add_product_btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .products_grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin_panel {
+    padding: 16px 12px;
+  }
+
+  .admin_header_left h1 {
+    font-size: 20px;
+  }
+
+  .admin_header_left p {
+    font-size: 13px;
+  }
+
+  .products_grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

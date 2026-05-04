@@ -1,0 +1,225 @@
+/* ============================================= */
+/*          Login Dialog – Myntra Style          */
+/* ============================================= */
+
+.login-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.login-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.login-dialog-container {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  border-radius: 1.25rem;          /* Slightly softer corners like modern e-commerce */
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(244, 28, 178, 0.18);  /* subtle pink shadow glow */
+  animation: dialogPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Content */
+.login-dialog-content {
+  position: relative;
+  padding: 2.5rem 2.25rem;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: #f8f8f8;
+  color: #64748b;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: #f0f0f0;
+  color: #111;
+}
+
+/* Header */
+.dialog-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.dialog-header h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #111827;                   /* dark for contrast */
+  margin: 0 0 0.5rem;
+}
+
+.dialog-header p {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  background: #f9fafb;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #F42682;              /* Myntra pink */
+  background: white;
+  box-shadow: 0 0 0 4px rgba(244, 38, 130, 0.15);
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgot-link {
+  font-size: 0.8125rem;
+  color: #F42682;                     /* Myntra pink */
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover {
+  color: #d81e6e;
+  text-decoration: underline;
+}
+
+/* Submit button – Myntra signature pink */
+.submit-btn {
+  margin-top: 0.75rem;
+  height: 3.25rem;
+  background: #F42682;                /* Core Myntra magenta-pink */
+  color: white;
+  font-weight: 600;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn:hover:not(.loading) {
+  background: #d81e6e;                /* darker hover variant */
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(244, 38, 130, 0.4);
+}
+
+.submit-btn.loading {
+  cursor: not-allowed;
+  background: #f5658c;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Footer */
+.dialog-footer {
+  text-align: center;
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  color: #6b7280;
+}
+
+.signup-link {
+  background: none;
+  border: none;
+  color: #F42682;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.signup-link:hover {
+  color: #d81e6e;
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialogPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .login-dialog-content {
+    padding: 2rem 1.5rem;
+  }
+  .dialog-header h2 {
+    font-size: 1.75rem;
+  }
+}

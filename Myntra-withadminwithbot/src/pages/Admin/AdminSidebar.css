@@ -1,0 +1,168 @@
+/* src/components/Admin/AdminSidebar.css */
+
+/* ────────────────────────────────────────────────
+   LIGHT MODE SIDEBAR – Myntra-inspired clean look
+   ──────────────────────────────────────────────── */
+
+.sidebar-container {
+  height: 100%;
+  min-height: 100vh;
+  width: 240px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;           /* light gray border */
+  display: flex;
+  flex-direction: column;
+  box-shadow: 1px 0 6px rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.sidebar-header {
+  padding: 1.8rem 1.5rem 1.4rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.sidebar-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #111827;                             /* dark gray for contrast */
+  margin: 0;
+  letter-spacing: -0.4px;
+}
+
+/* ────────────────────────────────────────────────
+   Navigation Links
+   ──────────────────────────────────────────────── */
+
+.sidebar-nav {
+  flex: 1;
+  padding: 1.2rem 0;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.95rem 1.4rem;
+  color: #4b5563;                             /* gray text */
+  text-decoration: none;
+  font-size: 0.97rem;
+  font-weight: 500;
+  transition: all 0.18s ease;
+  border-radius: 0 10px 10px 0;
+  margin: 0.2rem 0.5rem 0.2rem 0;
+}
+
+.sidebar-link:hover {
+  background: #f3f4f6;
+  color: #111827;
+  transform: translateX(3px);
+}
+
+.sidebar-link.active {
+  background: #ff3f6c;                        /* Myntra pink */
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(255, 63, 108, 0.18);
+}
+
+.sidebar-icon {
+  font-size: 1.3rem;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.sidebar-link.active .sidebar-icon {
+  opacity: 1;
+}
+
+/* ────────────────────────────────────────────────
+   Footer / Logout
+   ──────────────────────────────────────────────── */
+
+.sidebar-footer {
+  padding: 1.4rem 1.2rem;
+  border-top: 1px solid #f3f4f6;
+  margin-top: auto;
+}
+
+.sidebar-logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.85rem 1.2rem;
+  background: #fef2f2;
+  color: #ef4444;                             /* red for logout */
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-logout-btn:hover {
+  background: #fee2e2;
+  transform: translateY(-1px);
+}
+
+.sidebar-logout-btn:active {
+  transform: translateY(0);
+}
+
+/* ────────────────────────────────────────────────
+   Mobile – stack vertically or collapse
+   ──────────────────────────────────────────────── */
+
+@media (max-width: 992px) {
+  .sidebar-container {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .sidebar-header {
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .sidebar-nav {
+    padding: 0.8rem 1rem;
+  }
+
+  .sidebar-nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-link {
+    padding: 0.8rem 1.3rem;
+    border-radius: 10px;
+    margin: 0;
+  }
+
+  .sidebar-footer {
+    padding: 1rem;
+    border-top: none;
+  }
+
+  .sidebar-logout-btn {
+    width: auto;
+    padding: 0.7rem 1.4rem;
+  }
+}

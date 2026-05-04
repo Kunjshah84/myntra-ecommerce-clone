@@ -1,0 +1,41 @@
+.home {
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+.home-layout {
+  display: flex;
+  max-width: 1500px;
+  margin: auto;
+  padding: 40px;
+  gap: 30px;
+}
+
+.filter-sidebar {
+  width: 280px;
+}
+
+.products-section {
+  flex: 1;
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.items-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+}

@@ -1,0 +1,143 @@
+.filter-sidebar-wrapper {
+  width: 100%;
+  background-color: #f1f3f6; /* Same as sidebar container */
+  min-height: 100%;
+  padding: 25px 0;
+  position: sticky;
+  top: 80px;
+  transition: all 0.3s ease;
+}
+
+/* Soft hover effect */
+.filter-sidebar-wrapper:hover {
+  box-shadow: 6px 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px 20px 25px;
+  border-bottom: 1px solid #e2e5ec;
+}
+
+.filter-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: #1f2937;
+  letter-spacing: 0.5px;
+}
+
+.clear-all-btn {
+  background: none;
+  border: none;
+  color: #ff3f6c;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.clear-all-btn:hover {
+  background-color: #ffe6ed;
+}
+
+.filter-section {
+  padding: 25px;
+  border-bottom: 1px solid #e2e5ec;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 18px;
+  display: block;
+}
+
+/* PRICE */
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.price-inputs input {
+  width: 100%;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid #d4d5d9;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #1f2937;
+  transition: 0.2s ease;
+}
+
+.price-inputs input:focus {
+  border-color: #ff3f6c;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 63, 108, 0.1);
+}
+
+/* CHECKBOX */
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1f2937;
+  transition: 0.2s ease;
+}
+
+.custom-checkbox:hover {
+  color: #ff3f6c;
+}
+
+/* SELECT */
+.filter-select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d4d5d9;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  appearance: none;
+  transition: 0.2s ease;
+}
+
+.filter-select:focus {
+  border-color: #ff3f6c;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 63, 108, 0.1);
+}
+
+.price-to {
+  font-size: 12px;
+  color: #666;
+}
+
+.apply-section {
+  padding: 25px;
+}
+
+.apply-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #ff3e6c;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.apply-btn:hover {
+  background-color: #e6325d;
+  transform: translateY(-2px);
+}
